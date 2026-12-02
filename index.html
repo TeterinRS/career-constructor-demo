@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карьерный конструктор</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap mast"><a href="#" class="brand"><span aria-hidden="true">✳</span> Карьерный конструктор</a><span class="demo">Демо</span></div></header>
+<main class="wrap">
+<section class="hero">
+<div><h1>Найди свою<br>следующую <em>роль</em></h1><p>Изучи роли внутри компании или узнай, какие из них подходят под твои навыки.</p></div>
+<div class="motif" aria-hidden="true"><i></i><i></i><i></i><i>✳</i></div>
+</section>
+<nav aria-label="Сценарий"><button id="catalog-tab" aria-pressed="true">Каталог ролей</button><button id="match-tab" aria-pressed="false">Подбор по навыкам</button></nav>
+<section id="catalog" aria-labelledby="catalog-heading">
+<h2 id="catalog-heading">Каталог ролей</h2>
+<p class="muted">В каталоге есть и роли, по которым сейчас нет открытого подбора.</p>
+<div class="filters">
+<label class="search">Поиск по каталогу<input id="query" type="search" placeholder="Например, аналитик"></label>
+<label>Формат<select id="format"><option value="">Любой</option><option>Удалёнка</option><option>Гибрид</option><option>Офис</option></select></label>
+<label id="city-field" hidden>Город<select id="city"><option value="">Все города</option><option>Москва</option><option>Санкт-Петербург</option></select></label>
+<label>Направление<select id="department"><option value="">Все направления</option></select></label>
+</div>
+<p id="count" class="count" aria-live="polite"></p><div id="roles" class="grid"></div>
+</section>
+<section id="match" hidden aria-labelledby="match-heading">
+<h2 id="match-heading">Подбор по навыкам</h2>
+<p class="muted">Отметь навыки и укажи свой уровень. Покажем роли с совпадением от 60%.</p>
+<form id="profile">
+<fieldset><legend>Поведенческие навыки</legend><div id="soft" class="chips"></div></fieldset>
+<fieldset><legend>Профессиональные навыки</legend><div id="hard" class="levels"></div></fieldset>
+<button class="primary" type="submit">Подобрать роли</button>
+</form>
+<section id="match-results" hidden><h3 tabindex="-1" id="match-title">Подходящие роли</h3><p id="match-message" aria-live="polite"></p><div id="matches" class="grid"></div></section>
+</section>
+</main>
+<dialog id="role-dialog" aria-labelledby="role-title"><div class="dialog-top"><button id="close-dialog" aria-label="Закрыть">×</button></div><div id="detail"></div></dialog>
+<footer class="wrap">Демонстрационный каталог · роли, статусы и учебные материалы приведены для примера</footer>
+</body>
+</html>
