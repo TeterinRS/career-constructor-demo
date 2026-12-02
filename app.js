@@ -78,7 +78,7 @@ function openRole(role, fromMatch) {
     ${skills ? ` <strong class="score">${Math.floor(scoreRole(role, skills))}% совпадение</strong>` : ''}</p>
     <h3>Требования к роли</h3>
     ${role.requirementsNote ? `<p>${role.requirementsNote}</p>` : ''}
-    ${role.sources ? '<p class="muted">Уровни и веса навыков предложены для подбора в прототипе.</p>' : ''}
+    ${role.source ? '<p class="muted">Уровни и веса навыков предложены для подбора в прототипе.</p>' : ''}
     <ul class="requirements">${role.requirements.map(([key, target, weight, required]) => {
       const current = skills?.[key] ?? 0;
       return `<li><strong>${skillName(key)}</strong><span>${requirementText(key, target)}</span>
@@ -86,8 +86,7 @@ function openRole(role, fromMatch) {
     }).join('')}</ul>
     <h3>${skills ? 'Что подтянуть и где учиться' : 'Где получить навыки'}</h3>
     ${learning || '<p>По выбранным уровням все навыки этой роли уже есть.</p>'}
-    ${role.sources ? `<h3>Публикации HeadHunter</h3><ul>${role.sources.map((url, index) =>
-      `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${role.sources.length > 1 ? 'Публикация ' + (index + 1) : 'Вакансия на HeadHunter'}</a></li>`).join('')}</ul>` : ''}`;
+    ${role.source ? `<p><a href="${role.source}" target="_blank" rel="noopener noreferrer">Вакансия на HeadHunter</a></p>` : ''}`;
   dialog.scrollTop = 0;
   dialog.showModal();
   byId('close-dialog').focus();
