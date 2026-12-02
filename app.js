@@ -40,7 +40,7 @@ function renderCatalog() {
   const city = byId('city').value;
   const department = byId('department').value;
   const filtered = roles.filter(role => (
-    words.every(word => normalize(role.title + ' ' + role.department + ' ' + role.summary).includes(word)) &&
+    words.every(word => normalize(role.title + ' ' + role.department + ' ' + role.summary + ' ' + (role.requirementsNote ?? '') + ' ' + role.requirements.map(([key]) => skillName(key)).join(' ')).includes(word)) &&
     (!format || role.format === format) && (!city || role.city === city) &&
     (!department || role.department === department)
   ));
@@ -69,7 +69,7 @@ function requirementText(key, target) {
 function openRole(role, fromMatch) {
   const skills = fromMatch ? selectedSkills() : null;
   const missing = skills ? role.requirements.filter(([key, target]) => (skills[key] ?? 0) < target) : role.requirements;
-  const learning = missing.map(([key]) => `<div class="learning"><h4>${skillName(key)}</h4>${courses[key].map(([type, name, description, url]) =>
+  const learning = missing.map(([key]) => `<div class="learning"><h4>${skillName(key)}</h4>${(courses[key] ?? [['Учебные материалы', 'Пока не добавлены', '']]).map(([type, name, description, url]) =>
     `<p><span class="area">${type}</span> ${url ? `<a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>` : `<strong>${name}</strong>`}<br><span class="muted">${description}</span></p>`).join('')}</div>`).join('');
   byId('detail').innerHTML = `
     <p class="meta">${[role.department, role.format, role.city].filter(Boolean).join(' · ')}</p>
@@ -77,13 +77,17 @@ function openRole(role, fromMatch) {
     <p><span class="status ${role.open ? 'open' : ''}">${role.open ? 'Открыт подбор' : 'Сейчас подбор закрыт'}</span>
     ${skills ? ` <strong class="score">${Math.floor(scoreRole(role, skills))}% совпадение</strong>` : ''}</p>
     <h3>Требования к роли</h3>
+    ${role.requirementsNote ? `<p>${role.requirementsNote}</p>` : ''}
+    ${role.sources ? '<p class="muted">Уровни и веса навыков предложены для подбора в прототипе.</p>' : ''}
     <ul class="requirements">${role.requirements.map(([key, target, weight, required]) => {
       const current = skills?.[key] ?? 0;
       return `<li><strong>${skillName(key)}</strong><span>${requirementText(key, target)}</span>
       <small>${required ? 'Обязательный' : 'Желательный'} · вес ${weight}${skills ? (current >= target ? ' · Уже есть' : current ? ` · Твой уровень: ${levels[current].toLowerCase()}` : ' · Не отмечен') : ''}</small></li>`;
     }).join('')}</ul>
     <h3>${skills ? 'Что подтянуть и где учиться' : 'Где получить навыки'}</h3>
-    ${learning || '<p>По выбранным уровням все навыки этой роли уже есть.</p>'}`;
+    ${learning || '<p>По выбранным уровням все навыки этой роли уже есть.</p>'}
+    ${role.sources ? `<h3>Публикации HeadHunter</h3><ul>${role.sources.map((url, index) =>
+      `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${role.sources.length > 1 ? 'Публикация ' + (index + 1) : 'Вакансия на HeadHunter'}</a></li>`).join('')}</ul>` : ''}`;
   dialog.scrollTop = 0;
   dialog.showModal();
   byId('close-dialog').focus();
